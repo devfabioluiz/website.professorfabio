@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciando nosso Projeto Final - Angular</title>
+    <link rel="stylesheet" href="../../estilos/estilos-aulas.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+  </head>
+
+  <body>
+    <button class="back-btn" onclick="history.back()">
+      ← Voltar ao índice
+    </button>
+
+    <header>
+      <h1>Iniciando nosso Projeto Final</h1>
+      <h4 class="text-center">Angular</h4>
+    </header>
+
+    <main class="container">
+      <section>
+        <h2>O Projeto Final</h2>
+
+        <div class="alert-explicando-codigo">
+          <h2 class="alert-explicando-codigo-title">
+            🎯 O que vamos construir
+          </h2>
+          <p>
+            Uma aplicação completa de <strong>gestão de produtos (CRUD)</strong> com autenticação,
+            consumindo uma API REST já publicada. O projeto demonstra os principais conceitos
+            do Angular moderno (standalone components, signals, RxJS, lazy loading) organizados
+            na arquitetura <strong>Core / Shared / Features</strong> — padrão amplamente usado
+            no mercado para projetos escaláveis.
+          </p>
+          <ul>
+            <li><strong>Auth:</strong> Login, Registro, JWT no localStorage, Guards de rota</li>
+            <li><strong>Produtos:</strong> Listagem, Criação, Edição, Exclusão, Filtro com autocomplete</li>
+            <li><strong>Layout:</strong> Header com tema dark/light, logout, navegação responsiva</li>
+            <li><strong>Arquitetura:</strong> Core (singletons), Shared (reutilizáveis), Features (domínios de negócio)</li>
+          </ul>
+        </div>
+
+        <p>
+          <strong>Turma 08SPS11:</strong> ENTREGAR ATÉ O DIA
+          <strong>15/01/2027</strong>
+        </p>
+
+        <h2>📡 API REST — Especificação Completa</h2>
+
+        <p>
+          A API está publicada em: <code>https://projeto-node-step-t5i1.vercel.app</code>
+        </p>
+
+        <h3>Base URL</h3>
+        <div class="code-container">
+          <pre><code class="language-bash">https://projeto-node-step-t5i1.vercel.app</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>Endpoints</h3>
+
+        <h4>1. Login — <code>POST /login</code></h4>
+        <p><strong>Request Body:</strong></p>
+        <div class="code-container">
+          <pre><code class="language-json">{
+  "email": "string",
+  "senha": "string"
+}</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+        <p><strong>Response (sucesso 200):</strong> Retorna JWT token (string) ou objeto com token + user</p>
+        <p><strong>Exemplo curl:</strong></p>
+        <div class="code-container">
+          <pre><code class="language-bash">curl --location 'https://projeto-node-step-t5i1.vercel.app/login' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email": "testinho@email.com",
+    "senha": "123456"
+}'</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h4>2. Registro — <code>POST /registrar</code></h4>
+        <p><strong>Request Body:</strong></p>
+        <div class="code-container">
+          <pre><code class="language-json">{
+  "nome": "string",
+  "email": "string",
+  "senha": "string",
+  "role": "admin" | "user"
+}</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+        <p><strong>Response (sucesso 201):</strong> Retorna usuário criado ou token</p>
+        <p><strong>Exemplo curl:</strong></p>
+        <div class="code-container">
+          <pre><code class="language-bash">curl --location 'https://projeto-node-step-t5i1.vercel.app/registrar' \
+--header 'Content-Type: application/json' \
+--data-raw '{"nome":"Testinho","email":"testinho@email.com","senha": "123456", "role": "admin"}'</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h4>3. Listar Produtos — <code>GET /produtos</code> (Protegido)</h4>
+        <p><strong>Headers:</strong></p>
+        <div class="code-container">
+          <pre><code class="language-bash">Authorization: Bearer &lt;JWT_TOKEN&gt;
+Content-Type: application/json</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+        <p><strong>Response (sucesso 200):</strong> Array de produtos</p>
+        <p><strong>Exemplo curl:</strong></p>
+        <div class="code-container">
+          <pre><code class="language-bash">curl --location 'https://projeto-node-step-t5i1.vercel.app/produtos' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h4>4. Demais endpoints de Produtos (Protegidos)</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>Operação</th>
+              <th>Método + Rota</th>
+              <th>Body (JSON)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Criar</td>
+              <td><code>POST /produtos</code></td>
+              <td><code>{ "nome": "", "preco": 0, "categoria": "", "descricao": "" }</code></td>
+            </tr>
+            <tr>
+              <td>Buscar por ID</td>
+              <td><code>GET /produtos/:id</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Atualizar</td>
+              <td><code>PUT /produtos/:id</code></td>
+              <td><code>{ "nome": "", "preco": 0, "categoria": "", "descricao": "" }</code></td>
+            </tr>
+            <tr>
+              <td>Excluir</td>
+              <td><code>DELETE /produtos/:id</code></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><strong>Todos exigem header:</strong> <code>Authorization: Bearer &lt;token&gt;</code></p>
+
+        <div class="alert-explicando-codigo">
+          <h2 class="alert-explicando-codigo-title">
+            ⚠️ Observações Importantes da API
+          </h2>
+          <ul>
+            <li>Campos em <strong>português</strong>: <code>email</code>, <code>senha</code>, <code>nome</code>, <code>role</code></li>
+            <li>Login usa <code>email</code> + <code>senha</code> (não username/password)</li>
+            <li>Registro exige <code>role</code>: <code>"admin"</code> ou <code>"user"</code></li>
+            <li>Token JWT deve ser salvo no <code>localStorage</code> e enviado no header <code>Authorization</code></li>
+            <li>Endpoints de produtos <strong>são protegidos</strong> — requerem token válido</li>
+            <li>Interceptador HTTP deve anexar token automaticamente nas requisições autenticadas</li>
+          </ul>
+        </div>
+
+        <hr style="margin: 40px 0; border-color: #ddd;" />
+
+        <h2>Passo a Passo</h2>
+
+        <h3>Passo 0 — Preparar o repositório e criar o projeto</h3>
+
+        <p>
+          Diferente das aulas anteriores, <strong>não reaproveitamos código das aulas</strong>.
+          Vamos criar um projeto do zero na branch <strong>projeto-final</strong> baseada na <code>main</code> (que deve estar vazia).
+        </p>
+
+        <div class="code-container">
+          <pre><code class="language-bash"># No GitHub: crie a branch 'projeto-final' a partir da 'main' (vazia)
+# Depois localmente:
+git fetch
+git checkout projeto-final
+
+# Crie o projeto Angular (standalone, com roteamento, CSS)
+ng new projeto-angular-step --standalone --routing --style=css --skip-git
+cd projeto-angular-step
+
+# Instale Angular Material
+ng add @angular/material
+# Escolha: tema Indigo/Pink, tipografia global, animações</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <div class="alert-explicando-codigo">
+          <h2 class="alert-explicando-codigo-title">
+            🤓 Explicando os comandos 📝
+          </h2>
+          <ul>
+            <li><code>--standalone</code>: Gera projeto com standalone components (padrão Angular 17+)</li>
+            <li><code>--routing</code>: Cria <code>app.routes.ts</code> com configuração de rotas</li>
+            <li><code>--style=css</code>: Usa CSS puro (pode mudar para SCSS depois)</li>
+            <li><code>--skip-git</code>: Não inicializa git (já temos o repositório)</li>
+            <li><code>ng add @angular/material</code>: Instala e configura Angular Material (tema, tipografia, animações)</li>
+          </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ESTRUTURA CORE / SHARED / FEATURES                            -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #4caf50;
+            padding-bottom: 8px;
+          "
+        >
+          🏗️ PASSO 1 — ESTRUTURA CORE / SHARED / FEATURES
+        </h2>
+
+        <p>
+          Organize o código seguindo a arquitetura <strong>Core / Shared / Features</strong>:
+        </p>
+
+        <div class="code-container">
+          <pre><code class="language-bash">src/app/
+│
+├── core/                    → Serviços singleton, guards, interceptors, models
+│   ├── guards/              → AuthGuard, AdminGuard (Aula 6)
+│   ├── interceptors/        → HttpTokenInterceptor (Aula 5, 9)
+│   ├── services/            → AuthService, ProdutoService (Aula 5)
+│   ├── models/              → Interfaces User, Product, AuthResponse (Aula 1, 5)
+│   └── utils/               → TokenStorage, helpers
+│
+├── shared/                  → Componentes, pipes, directives reutilizáveis
+│   ├── components/          → Button, Input, Card, AutocompleteWrapper (Aula 1, 7, 8)
+│   ├── pipes/               → Pipes customizados (Aula 3)
+│   ├── directives/          → Diretivas customizadas (Aula 2)
+│   └── material/            → Exports centralizados do Angular Material
+│
+├── features/                → Domínios de negócio (lazy loading)
+│   ├── auth/
+│   │   ├── login/           → LoginComponent (Aula 1, 5, 8)
+│   │   ├── register/        → RegisterComponent (Aula 1, 5, 8)
+│   │   └── auth.routes.ts   → Rotas de auth (Aula 4)
+│   ├── products/
+│   │   ├── list/            → ProductListComponent (Aula 1, 3, 4, 7)
+│   │   ├── form/            → ProductFormComponent (Aula 1, 5, 8)
+│   │   ├── filter/          → ProductFilterComponent com MatAutocomplete (Aula 9)
+│   │   └── products.routes.ts
+│   └── layout/
+│       ├── header/          → HeaderComponent (theme toggle, logout) (Aula 4, 5, 7)
+│       └── page-layout/     → PageLayoutComponent (template base)
+│
+├── app.routes.ts            → Rotas principais + lazy loading features (Aula 4)
+├── app.config.ts            → Providers: HTTP, Router, Material, Interceptors (Aula 1, 5)
+└── main.ts                  → Bootstrap da aplicação</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <div class="alert-explicando-codigo">
+          <h2 class="alert-explicando-codigo-title">
+            🎯 Por que Core / Shared / Features?
+          </h2>
+          <ul>
+            <li><strong>Core:</strong> Código que existe uma única vez na app (serviços singleton, guards, interceptors). Carregado no bootstrap.</li>
+            <li><strong>Shared:</strong> Código puramente apresentacional/reutilizável (botões, inputs, cards, pipes). <strong>Não</strong> injeta serviços de Core.</li>
+            <li><strong>Features:</strong> Domínios de negócio isolados (auth, products). Cada feature tem suas rotas, componentes, services locais. Carregadas via <strong>lazy loading</strong>.</li>
+            <li><strong>Regra de ouro:</strong> Features importam Shared e Core. Shared não importa nada. Core não importa Features.</li>
+          </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PASSO 2 — CORE: MODELS, SERVICES, GUARDS, INTERCEPTORS       -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #2196f3;
+            padding-bottom: 8px;
+          "
+        >
+          ⚙️ PASSO 2 — CORE: Models, Services, Guards, Interceptors
+        </h2>
+
+        <h3>2.1 Models (<code>core/models/</code>) — Aula 1, 5</h3>
+        <p>Defina as interfaces TypeScript baseadas na API:</p>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// core/models/user.interface.ts
+export interface User {
+  id: string;
+  nome: string;
+  email: string;
+  role: 'admin' | 'user';
+}
+
+// core/models/product.interface.ts
+export interface Product {
+  id: string;
+  nome: string;
+  preco: number;
+  categoria: string;
+  descricao?: string;
+  // campos adicionais que a API retornar
+}
+
+// core/models/auth.interface.ts
+export interface LoginRequest {
+  email: string;
+  senha: string;
+}
+
+export interface RegisterRequest {
+  nome: string;
+  email: string;
+  senha: string;
+  role: 'admin' | 'user';
+}
+
+export interface AuthResponse {
+  token: string;        // JWT
+  user?: User;          // opcional, se API retornar
+}
+
+// core/models/api-response.interface.ts (se API usar wrapper)
+export interface ApiResponse&lt;T&gt; {
+  data: T;
+  message?: string;
+  success: boolean;
+}</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>2.2 Services (<code>core/services/</code>) — Aula 5 (DI, HTTP), Aula 9 (RxJS)</h3>
+        <p>Serviços singleton providos no <code>app.config.ts</code>:</p>
+
+        <h4>AuthService</h4>
+        <ul>
+          <li><code>login(credentials: LoginRequest): Observable&lt;AuthResponse&gt;</code> → POST <code>/login</code></li>
+          <li><code>register(data: RegisterRequest): Observable&lt;AuthResponse&gt;</code> → POST <code>/registrar</code></li>
+          <li><code>getMe(): Observable&lt;User&gt;</code> → GET <code>/usuarios/me</code> (se endpoint existir)</li>
+          <li><code>logout(): void</code> → limpa localStorage, navega para login</li>
+          <li><code>getToken(): string | null</code> → lê token do localStorage</li>
+          <li><code>isAuthenticated(): boolean</code> → verifica se token existe e não expirou</li>
+          <li><code>currentUser</code> — <strong>Signal&lt;User | null&gt;</strong> com usuário logado</li>
+        </ul>
+
+        <h4>ProdutoService</h4>
+        <ul>
+          <li>Base URL: <code>https://projeto-node-step-t5i1.vercel.app/produtos</code></li>
+          <li><code>list(): Observable&lt;Product[]&gt;</code> → GET <code>/produtos</code></li>
+          <li><code>getById(id: string): Observable&lt;Product&gt;</code> → GET <code>/produtos/:id</code></li>
+          <li><code>create(product: Omit&lt;Product, 'id'&gt;): Observable&lt;Product&gt;</code> → POST <code>/produtos</code></li>
+          <li><code>update(id: string, product: Partial&lt;Product&gt;): Observable&lt;Product&gt;</code> → PUT <code>/produtos/:id</code></li>
+          <li><code>delete(id: string): Observable&lt;void&gt;</code> → DELETE <code>/produtos/:id</code></li>
+          <li><strong>Todos os métodos usam HttpClient</strong> — interceptor anexa token automaticamente</li>
+        </ul>
+
+        <h3>2.3 Guards (<code>core/guards/</code>) — Aula 6</h3>
+        <p>Funções <code>CanActivateFn</code> com <code>inject()</code>:</p>
+
+        <ul>
+          <li><strong>authGuard:</strong> Verifica <code>AuthService.isAuthenticated()</code>. Se falso → <code>router.navigate(['/auth/login'])</code>. Se verdadeiro → <code>true</code>.</li>
+          <li><strong>adminGuard:</strong> Executa authGuard + verifica <code>AuthService.currentUser()?.role === 'admin'</code>. Se não admin → redireciona para <code>/products</code> (ou 403).</li>
+        </ul>
+
+        <h3>2.4 Interceptors (<code>core/interceptors/</code>) — Aula 5, 9</h3>
+        <p><code>HttpInterceptorFn</code> para anexar token JWT:</p>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// core/interceptors/http-token.interceptor.ts
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { AuthService } from '../services/auth.service';
+
+export const httpTokenInterceptor: HttpInterceptorFn = (req, next) => {
+  const authService = inject(AuthService);
+  const token = authService.getToken();
+
+  if (token) {
+    const authReq = req.clone({
+      setHeaders: { Authorization: `Bearer ${token}` }
+    });
+    return next(authReq);
+  }
+  return next(req);
+};</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>2.5 Registrar providers no <code>app.config.ts</code> — Aula 1, 5</h3>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// app.config.ts
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideAnimations } from '@angular/platform-browser/animations';
+
+import { routes } from './app.routes';
+import { httpTokenInterceptor } from './core/interceptors/http-token.interceptor';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes, withComponentInputBinding()),
+    provideHttpClient(withInterceptors([httpTokenInterceptor])),
+    provideAnimations()
+    // Angular Material providers já configurados pelo ng add
+  ]
+};</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PASSO 3 — SHARED: COMPONENTES REUTILIZÁVEIS                  -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #ff9800;
+            padding-bottom: 8px;
+          "
+        >
+          🧱 PASSO 3 — SHARED: Componentes Reutilizáveis
+        </h2>
+
+        <p>
+          Componentes "burros" (dumb components) — apenas <code>@Input()</code> / <code>@Output()</code>, sem injeção de serviços (Aula 1, 7):
+        </p>
+
+        <ul>
+          <li><strong>ButtonComponent:</strong> variants (primary, secondary, danger), loading, disabled, type</li>
+          <li><strong>InputComponent:</strong> label, error, type, placeholder, integração com <code>FormControl</code> (Reactive Forms)</li>
+          <li><strong>CardComponent:</strong> header, content, actions (slots via <code>ng-content</code>)</li>
+          <li><strong>AutocompleteWrapperComponent:</strong> wrapper do <code>MatAutocomplete</code> com <code>FormControl</code>, debounce, <code>displayWith</code> (Aula 9)</li>
+        </ul>
+
+        <p>
+          <strong>Shared Material (<code>shared/material/material.module.ts</code>):</strong> Arquivo barrel exportando módulos do Angular Material usados no projeto:
+        </p>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// shared/material/material.exports.ts
+export { MatButtonModule } from '@angular/material/button';
+export { MatInputModule } from '@angular/material/input';
+export { MatFormFieldModule } from '@angular/material/form-field';
+export { MatAutocompleteModule } from '@angular/material/autocomplete';
+export { MatTableModule } from '@angular/material/table';
+export { MatCardModule } from '@angular/material/card';
+export { MatIconModule } from '@angular/material/icon';
+export { MatToolbarModule } from '@angular/material/toolbar';
+export { MatMenuModule } from '@angular/material/menu';
+export { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+export { MatSnackBarModule } from '@angular/material/snack-bar';
+export { MatSelectModule } from '@angular/material/select';
+export { MatOptionModule } from '@angular/material/core';
+export { MatDividerModule } from '@angular/material/divider';
+export { ReactiveFormsModule, FormsModule } from '@angular/forms';
+export { CommonModule } from '@angular/common';</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PASSO 4 — FEATURES: AUTH                                     -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #9c27b0;
+            padding-bottom: 8px;
+          "
+        >
+          🔐 PASSO 4 — FEATURE AUTH: Login & Registro
+        </h2>
+
+        <p><strong>Rotas (<code>features/auth/auth.routes.ts</code>) — Aula 4:</strong></p>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// features/auth/auth.routes.ts
+import { Routes } from '@angular/router';
+import { authGuard } from '../../core/guards/auth.guard';
+
+export const AUTH_ROUTES: Routes = [
+  {
+    path: 'login',
+    loadComponent: () => import('./login/login.component').then(m => m.LoginComponent),
+    canActivate: [() => inject(AuthService).isAuthenticated() ? (inject(Router).navigate(['/products']), false) : true]
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./register/register.component').then(m => m.RegisterComponent)
+  },
+  { path: '', redirectTo: 'login', pathMatch: 'full' }
+];</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <p><strong>LoginComponent (<code>features/auth/login/</code>) — Aula 1, 5, 8:</strong></p>
+        <ul>
+          <li>Formulário reativo: <code>email</code> (required, email), <code>senha</code> (required, minLength 6)</li>
+          <li>Injeta <code>AuthService</code>, <code>Router</code></li>
+          <li>Submete → <code>authService.login({ email, senha })</code> → salva token + user → navega para <code>/products</code></li>
+          <li>Tratamento de erros: exibe mensagem via signal (ex: "Email ou senha inválidos")</li>
+          <li>Link para <code>/auth/register</code></li>
+        </ul>
+
+        <p><strong>RegisterComponent (<code>features/auth/register/</code>) — Aula 1, 5, 8:</strong></p>
+        <ul>
+          <li>Formulário reativo: <code>nome</code>, <code>email</code>, <code>senha</code>, <code>confirmarSenha</code>, <code>role</code> (select: admin/user)</li>
+          <li>Validação customizada: senha = confirmarSenha</li>
+          <li>Submete → <code>authService.register({ nome, email, senha, role })</code> → navega para <code>/auth/login</code></li>
+          <li>Link para <code>/auth/login</code></li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <!-- PASSO 5 — FEATURES: PRODUCTS                                 -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #9c27b0;
+            padding-bottom: 8px;
+          "
+        >
+          📦 PASSO 5 — FEATURE PRODUCTS: CRUD & Filtro
+        </h2>
+
+        <p><strong>Rotas (<code>features/products/products.routes.ts</code>) — Aula 4, 6:</strong></p>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// features/products/products.routes.ts
+import { Routes } from '@angular/router';
+import { authGuard, adminGuard } from '../../core/guards';
+
+export const PRODUCTS_ROUTES: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./list/product-list.component').then(m => m.ProductListComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'new',
+    loadComponent: () => import('./form/product-form.component').then(m => m.ProductFormComponent),
+    canActivate: [authGuard, adminGuard]
+  },
+  {
+    path: 'edit/:id',
+    loadComponent: () => import('./form/product-form.component').then(m => m.ProductFormComponent),
+    canActivate: [authGuard, adminGuard]
+  }
+];</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <p><strong>ProductListComponent (<code>features/products/list/</code>) — Aula 1, 3, 4, 7:</strong></p>
+        <ul>
+          <li>Injeta <code>ProdutoService</code>, <code>Router</code>, <code>MatSnackBar</code></li>
+          <li>Carrega lista: <code>produtoService.list()</code> → sinal <code>products = signal&lt;Product[]&gt;([])</code> ou <code>rxResource</code></li>
+          <li><strong>MatTable</strong> com colunas: nome, preço (pipe <code>currency:'BRL'</code>), categoria, ações</li>
+          <li>Pipes: <code>currency:'BRL'</code> para preço, <code>uppercase</code> para categoria se desejar (Aula 3)</li>
+          <li>Ações por linha: <strong>Editar</strong> (routerLink <code>['/products/edit', product.id]</code>), <strong>Excluir</strong> (confirma + <code>delete(id)</code> → snackBar + refresh)</li>
+          <li>Inclui <code>ProductFilterComponent</code> no topo da tabela</li>
+          <li>Botão "Novo Produto" (apenas se admin) → <code>/products/new</code></li>
+        </ul>
+
+        <p><strong>ProductFormComponent (<code>features/products/form/</code>) — Aula 1, 4, 5, 8:</strong></p>
+        <ul>
+          <li>Formulário reativo: <code>nome</code> (required), <code>preco</code> (required, min 0), <code>categoria</code> (required), <code>descricao</code></li>
+          <li>Detecta modo: <code>route.paramMap</code> → se tem <code>id</code> = edição, senão = criação (Aula 4)</li>
+          <li>Se edição: <code>produtoService.getById(id)</code> → <code>form.patchValue()</code></li>
+          <li>Submete: <code>create()</code> ou <code>update(id)</code> → <code>router.navigate(['/products'])</code> + snackBar sucesso</li>
+          <li>Botão "Cancelar" → volta para lista</li>
+        </ul>
+
+        <p><strong>ProductFilterComponent (<code>features/products/filter/</code>) — Aula 9 (RxJS):</strong></p>
+        <ul>
+          <li>Usa <code>MatAutocomplete</code> com sugestões de nomes de produtos</li>
+          <li><code>FormControl</code> → <code>valueChanges.pipe(debounceTime(300), distinctUntilChanged(), switchMap(term => produtoService.search(term)))</code></li>
+          <li>Ou filtro local: debounce no input → emite <code>@Output() filterChange = new EventEmitter&lt;string&gt;()</code></li>
+          <li>Botão "Filtrar" aplica termo na lista (parent usa signal/BehaviorSubject para filtrar)</li>
+          <li>Botão "Limpar" → reseta filtro</li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <!-- PASSO 6 — FEATURES: LAYOUT                                   -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #607d8b;
+            padding-bottom: 8px;
+          "
+        >
+          🎨 PASSO 6 — FEATURE LAYOUT: Header & PageLayout
+        </h2>
+
+        <p><strong>HeaderComponent (<code>features/layout/header/</code>) — Aula 4, 5, 7:</strong></p>
+        <ul>
+          <li><code>MatToolbar</code> com: logo, navegação (<code>routerLink="/products"</code>), spacer, tema, usuário, logout</li>
+          <li><strong>Theme toggle:</strong> Signal <code>isDarkMode = signal(false)</code> → <code>effect(() => document.body.classList.toggle('dark-theme', isDarkMode()))</code> + salva no <code>localStorage</code></li>
+          <li><strong>Usuário logado:</strong> <code>AuthService.currentUser()</code> (signal) → exibe <code>user()?.nome</code> + <code>user()?.role</code></li>
+          <li><strong>Logout:</strong> <code>authService.logout()</code> → <code>router.navigate(['/auth/login'])</code></li>
+          <li>Responsivo: menu hambúrguer no mobile (<code>MatMenu</code>)</li>
+        </ul>
+
+        <p><strong>PageLayoutComponent (<code>features/layout/page-layout/</code>):</strong></p>
+        <ul>
+          <li>Template: <code>&lt;app-header&gt;&lt;/app-header&gt;</code> + <code>&lt;main class="container"&gt;&lt;router-outlet&gt;&lt;/router-outlet&gt;&lt;/main&gt;</code></li>
+          <li>Usado no <code>AppComponent</code> ou como wrapper nas rotas principais</li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <!-- PASSO 7 — ROTAS PRINCIPAIS & LAZY LOADING (DETALHADO)        -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #795548;
+            padding-bottom: 8px;
+          "
+        >
+          🛣️ PASSO 7 — Rotas Principais & Lazy Loading (Guia Completo)
+        </h2>
+
+        <div class="alert-explicando-codigo">
+          <h2 class="alert-explicando-codigo-title">
+            📖 O que é Lazy Loading e por que usar?
+          </h2>
+          <p>
+            <strong>Lazy Loading</strong> = carregar código <strong>sob demanda</strong>. Em vez de incluir todos os componentes no bundle inicial,
+            o Angular cria <strong>chunks separados</strong> (arquivos JS menores) para cada feature. O chunk só é baixado quando o usuário
+            navega para aquela rota.
+          </p>
+          <ul>
+            <li><strong>Bundle inicial menor</strong> → carregamento mais rápido da primeira tela</li>
+            <li><strong>Código não usado não é baixado</strong> → ex: usuário comum não baixa código de admin</li>
+            <li><strong>Escalabilidade</strong> → cada feature cresce independentemente</li>
+          </ul>
+        </div>
+
+        <h3>7.1 Como funciona no Angular Standalone (v17+)</h3>
+        <p>
+          Usamos <code>loadComponent</code> (para componente único) ou <code>loadChildren</code> (para módulo/rotas filhas)
+          com <strong>dynamic import</strong> (<code>import('./caminho').then(m => m.Export)</code>).
+        </p>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// Sintaxe básica - loadComponent (para uma rota que carrega um componente standalone)
+{
+  path: 'products',
+  loadComponent: () => import('./features/products/list/product-list.component')
+    .then(m => m.ProductListComponent)
+}
+
+// Sintaxe para feature com rotas filhas - loadChildren
+{
+  path: 'products',
+  loadChildren: () => import('./features/products/products.routes')
+    .then(m => m.PRODUCTS_ROUTES)
+}</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>7.2 <code>app.routes.ts</code> — Roteamento Principal</h3>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// app.routes.ts
+import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
+
+export const routes: Routes = [
+  // Redirect raiz → products
+  { path: '', redirectTo: '/products', pathMatch: 'full' },
+
+  // Feature AUTH - lazy loaded
+  // Carrega apenas quando usuário acessa /auth/*
+  {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/auth.routes')
+      .then(m => m.AUTH_ROUTES)
+  },
+
+  // Feature PRODUCTS - lazy loaded + protegida por authGuard
+  // authGuard roda ANTES de carregar o chunk (se falso, nem baixa o JS)
+  {
+    path: 'products',
+    loadChildren: () => import('./features/products/products.routes')
+      .then(m => m.PRODUCTS_ROUTES),
+    canActivate: [authGuard]
+  },
+
+  // Wildcard - rota não encontrada
+  { path: '**', redirectTo: '/products' }
+];</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>7.3 <code>features/auth/auth.routes.ts</code> — Rotas da Feature Auth</h3>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// features/auth/auth.routes.ts
+import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { AuthService } from '../../core/services/auth.service';
+import { Router } from '@angular/router';
+
+// Guard inline para redirecionar se já logado
+const redirectIfLoggedIn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  if (auth.isAuthenticated()) {
+    router.navigate(['/products']);
+    return false;
+  }
+  return true;
+};
+
+export const AUTH_ROUTES: Routes = [
+  {
+    path: 'login',
+    loadComponent: () => import('./login/login.component')
+      .then(m => m.LoginComponent),
+    canActivate: [redirectIfLoggedIn]
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./register/register.component')
+      .then(m => m.RegisterComponent)
+  },
+  { path: '', redirectTo: 'login', pathMatch: 'full' }
+];</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>7.4 <code>features/products/products.routes.ts</code> — Rotas da Feature Products</h3>
+
+        <div class="code-container">
+          <pre><code class="language-typescript">// features/products/products.routes.ts
+import { Routes } from '@angular/router';
+import { authGuard, adminGuard } from '../../core/guards';
+
+export const PRODUCTS_ROUTES: Routes = [
+  // Lista de produtos - qualquer usuário autenticado
+  {
+    path: '',
+    loadComponent: () => import('./list/product-list.component')
+      .then(m => m.ProductListComponent),
+    canActivate: [authGuard]
+  },
+
+  // Criar produto - apenas admin
+  {
+    path: 'new',
+    loadComponent: () => import('./form/product-form.component')
+      .then(m => m.ProductFormComponent),
+    canActivate: [authGuard, adminGuard]
+  },
+
+  // Editar produto - apenas admin, recebe :id via rota
+  {
+    path: 'edit/:id',
+    loadComponent: () => import('./form/product-form.component')
+      .then(m => m.ProductFormComponent),
+    canActivate: [authGuard, adminGuard]
+  }
+];</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>7.5 Como o Guard funciona com Lazy Loading</h3>
+        <p>
+          Quando você coloca <code>canActivate: [authGuard]</code> em uma rota com <code>loadChildren</code>:
+        </p>
+        <ol>
+          <li>Usuário navega para <code>/products</code></li>
+          <li>Angular executa <code>authGuard</code> <strong>antes</strong> de fazer o dynamic import</li>
+          <li>Se <code>authGuard</code> retorna <code>false</code> (redireciona para login) → <strong>o chunk NÃO é baixado</strong></li>
+          <li>Se <code>true</code> → Angular faz <code>import('./features/products/products.routes')</code> e carrega as rotas filhas</li>
+        </ol>
+        <p>
+          Isso é poderoso: <strong>usuário não autenticado nunca baixa o código da área administrativa</strong>.
+        </p>
+
+        <h3>7.6 Verificando se Lazy Loading funciona</h3>
+        <ol>
+          <li>Rode <code>ng serve</code></li>
+          <li>Abra DevTools → aba <strong>Network</strong> → filtre <strong>JS</strong></li>
+          <li>Acesse <code>/auth/login</code> → verá chunk <code>features-auth-auth-routes-...</code> baixado</li>
+          <li>Faça login → acesse <code>/products</code> → verá chunk <code>features-products-products-routes-...</code> baixado</li>
+          <li>Se NÃO vir chunks separados → verifique se usou <code>loadChildren</code>/<code>loadComponent</code> com <code>import().then()</code></li>
+        </ol>
+
+        <h3>7.7 Erros Comuns</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Erro</th>
+              <th>Causa</th>
+              <th>Solução</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chunk não carrega / erro 404</td>
+              <td>Caminho errado no import</td>
+              <td>Verifique caminho relativo a partir do arquivo de rotas</td>
+            </tr>
+            <tr>
+              <td>Componente não encontrado</td>
+              <td>Export name errado no .then()</td>
+              <td>Use <code>.then(m => m.NomeExportadoCorreto)</code> — confira export do component</td>
+            </tr>
+            <tr>
+              <td>Guard não executa</td>
+              <td>Guard no lugar errado</td>
+              <td>Coloque <code>canActivate</code> no objeto da rota pai (com loadChildren)</td>
+            </tr>
+            <tr>
+              <td>Tudo carrega no bundle inicial</td>
+              <td>Import estático em vez de dynamic</td>
+              <td>NÃO use <code>import ... from './path'</code> — USE <code>import('./path').then()</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- ============================================================ -->
+        <!-- PASSO 8 — PUBLICAR NA VERCEL                                 -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #2196f3;
+            padding-bottom: 8px;
+          "
+        >
+          🚀 PASSO 8 — PUBLICAR NA VERCEL
+        </h2>
+
+        <h3>1. Commit e push da branch</h3>
+        <div class="code-container">
+          <pre><code class="language-bash">git add .
+git commit -m "feat: projeto final - core/shared/features architecture"
+git push --set-upstream origin projeto-final</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>2. Importar na Vercel</h3>
+        <ol>
+          <li>Acesse <code>https://vercel.com</code> → <strong>Add New → Project</strong></li>
+          <li>Selecione repositório <strong>projeto-angular-step</strong></li>
+          <li>Framework Preset: <strong>Angular</strong> (detectado automaticamente)</li>
+          <li>Build Command: <code>ng build</code></li>
+          <li>Output Directory: <code>dist/projeto-angular-step/browser</code></li>
+        </ol>
+
+        <h3>3. Configurar <code>vercel.json</code> (SPA Fallback) — OBRIGATÓRIO</h3>
+        <p>Crie na raiz do projeto (fora de src/):</p>
+        <div class="code-container">
+          <pre><code class="language-json">{
+  "buildCommand": "ng build",
+  "outputDirectory": "dist/projeto-angular-step/browser",
+  "framework": "angular",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <h3>4. Variáveis de Ambiente (Opcional)</h3>
+        <p>Se quiser externalizar a URL da API, configure em <code>src/environments/environment.ts</code>:</p>
+        <div class="code-container">
+          <pre><code class="language-typescript">export const environment = {
+  production: false,
+  apiUrl: 'https://projeto-node-step-t5i1.vercel.app'
+};</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+        <p>E use nos services: <code>environment.apiUrl + '/login'</code></p>
+
+        <h3>5. Deploy e teste</h3>
+        <ol>
+          <li>Clique em <strong>Deploy</strong></li>
+          <li>Teste fluxo completo: registro → login → listar produtos → criar → editar → excluir</li>
+          <li>Verifique guards: acesse <code>/products</code> sem login → redireciona para <code>/auth/login</code></li>
+          <li>Verifique adminGuard: usuário não-admin não acessa <code>/products/new</code> nem <code>/products/edit/:id</code></li>
+          <li>Verifique interceptador: Network tab → requisições para <code>/produtos</code> têm header <code>Authorization: Bearer &lt;token&gt;</code></li>
+          <li>Verifique lazy loading: Network tab → chunks separados para auth e products</li>
+        </ol>
+
+        <!-- ============================================================ -->
+        <!-- PASSO 9 — MERGE NA MAIN                                      -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #9c27b0;
+            padding-bottom: 8px;
+          "
+        >
+          📦 PASSO 9 — MERGE NA MAIN
+        </h2>
+
+        <div class="code-container">
+          <pre><code class="language-bash">git checkout main
+git merge projeto-final
+git push</code></pre>
+          <button class="btn-copy">Copiar Código</button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- CHECKLIST                                                    -->
+        <!-- ============================================================ -->
+        <h2
+          style="
+            margin-top: 40px;
+            border-bottom: 3px solid #9c27b0;
+            padding-bottom: 8px;
+          "
+        >
+          ✅ Checklist do Projeto
+        </h2>
+
+        <ol>
+          <li>✅ Branch <code>projeto-final</code> criada a partir de <code>main</code> (vazia)</li>
+          <li>✅ Projeto criado com <code>ng new --standalone --routing</code></li>
+          <li>✅ Angular Material instalado (<code>ng add @angular/material</code>)</li>
+          <li>✅ Estrutura <code>core/</code> (models, services, guards, interceptors)</li>
+          <li>✅ Models corretos: LoginRequest (email/senha), RegisterRequest (nome/email/senha/role), Product</li>
+          <li>✅ AuthService: login(), register(), logout(), getToken(), isAuthenticated(), currentUser signal</li>
+          <li>✅ ProdutoService: list(), getById(), create(), update(), delete() — todos com HttpClient</li>
+          <li>✅ Interceptor httpTokenInterceptor anexa Bearer token automaticamente</li>
+          <li>✅ Guards: authGuard (token válido), adminGuard (role === 'admin')</li>
+          <li>✅ Estrutura <code>shared/</code> (Button, Input, Card, AutocompleteWrapper, Material exports)</li>
+          <li>✅ Feature <code>auth/</code> (login, register, rotas lazy, validações Reactive Forms)</li>
+          <li>✅ Feature <code>products/</code> (list com MatTable+pipes, form criar/editar, filter com MatAutocomplete+RxJS)</li>
+          <li>✅ Feature <code>layout/</code> (header: theme toggle signal + logout + user info, page-layout)</li>
+          <li>✅ <code>app.routes.ts</code> com lazy loading (loadChildren) + authGuard em products</li>
+          <li>✅ <code>auth.routes.ts</code> e <code>products.routes.ts</code> com loadComponent</li>
+          <li>✅ Guards executam ANTES do lazy loading (chunk não baixa se guard bloqueia)</li>
+          <li>✅ <code>app.config.ts</code> com providers (HTTP + interceptors, Router, Animations)</li>
+          <li>✅ <code>vercel.json</code> com SPA fallback (rewrites para index.html)</li>
+          <li>✅ Build local funciona: <code>ng build</code> sem erros — gera chunks separados</li>
+          <li>✅ Dev server funciona: <code>ng serve</code> — CRUD completo roda contra API real</li>
+          <li>✅ Publicado na Vercel e testado em produção</li>
+          <li>✅ Merge da <code>projeto-final</code> na <code>main</code></li>
+        </ol>
+
+        <!-- ============================================================ -->
+        <!-- ENTREGA DO PROJETO                                            -->
+        <!-- ============================================================ -->
+        <section>
+          <h2
+            style="
+              margin-top: 40px;
+              border-bottom: 3px solid #e91e63;
+              padding-bottom: 8px;
+            "
+          >
+            📤 Entrega do Projeto
+          </h2>
+
+          <div class="alert-explicando-codigo">
+            <ol>
+              <li>
+                <strong>Grave um vídeo</strong> apresentando seu projeto (máximo
+                5 minutos). Mostre:
+                <ul>
+                  <li>Estrutura Core / Shared / Features no VS Code</li>
+                  <li>Lazy loading funcionando (Network tab — chunks carregados sob demanda)</li>
+                  <li>Guards protegendo rotas (authGuard + adminGuard) — chunk não baixa se bloqueado</li>
+                  <li>Interceptador anexando token (Network tab → Authorization header)</li>
+                  <li>Filtro com RxJS (debounceTime + switchMap no autocomplete)</li>
+                  <li>Theme toggle persistindo no localStorage</li>
+                  <li>Aplicação funcionando na Vercel (URL pública)</li>
+                </ul>
+                <strong>Não precisa aparecer seu rosto</strong> — apenas a tela
+                do computador.
+              </li>
+              <li>
+                <strong>Coloque o vídeo</strong> dentro do repositório do
+                projeto (ex: <code>video-apresentacao.mp4</code> ou
+                <code>video/</code>).
+              </li>
+              <li>
+                <strong>Envie um email</strong> com o link do repositório e o
+                link da Vercel.
+              </li>
+            </ol>
+
+            <p>
+              O assunto do email deve ser:
+              <strong>"Projeto Final Angular - [SEU NOME]"</strong>.
+            </p>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- REFERÊNCIA RÁPIDA: AULAS → FUNCIONALIDADES                   -->
+        <!-- ============================================================ -->
+        <section>
+          <h2
+            style="
+              margin-top: 40px;
+              border-bottom: 3px solid #3f51b5;
+              padding-bottom: 8px;
+            "
+          >
+            📚 Referência Rápida: Aulas → Onde Usar
+          </h2>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Aula</th>
+                <th>Tópicos</th>
+                <th>Onde Aplicar no Projeto Final</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>Componentes, Standalone, Templates, Configuração, Bootstrap</td>
+                <td>Estrutura base, todos os components, <code>app.config.ts</code>, <code>main.ts</code></td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td>Diretivas (@if, @for, @switch, ngClass, ngStyle)</td>
+                <td>Templates (listagem, condicionais), <code>shared/directives/</code></td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Data Binding, Pipes (currency:BRL, date, uppercase, custom)</td>
+                <td>Templates, <code>shared/pipes/</code>, tabela de produtos (preço em BRL)</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td>Roteamento, RouterOutlet, routerLink, Lazy Loading, Guards, ParamMap</td>
+                <td><code>app.routes.ts</code>, <code>auth.routes.ts</code>, <code>products.routes.ts</code>, navegação, edição por ID, <strong>lazy loading com loadChildren/loadComponent</strong></td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td>Services, DI, HttpClient, Signals, providedIn, Interceptors</td>
+                <td><code>core/services/</code> (AuthService, ProdutoService), <code>app.config.ts</code> providers, interceptors</td>
+              </tr>
+              <tr>
+                <td><strong>6</strong></td>
+                <td>Route Guards (CanActivateFn, inject), JWT, localStorage</td>
+                <td><code>core/guards/</code> (authGuard, adminGuard), proteção de rotas products, guards rodam antes do lazy loading</td>
+              </tr>
+              <tr>
+                <td><strong>7</strong></td>
+                <td>Ciclo de vida, @Input, @Output, Communication, Signals</td>
+                <td><code>shared/components/</code> (Button, Input, Card), Header → currentUser signal</td>
+              </tr>
+              <tr>
+                <td><strong>8</strong></td>
+                <td>Reactive Forms, FormBuilder, Validators, FormGroup, Validação customizada</td>
+                <td>LoginComponent, RegisterComponent (senha=confirmar), ProductFormComponent</td>
+              </tr>
+              <tr>
+                <td><strong>9</strong></td>
+                <td>RxJS (debounceTime, switchMap, map, filter, tap, distinctUntilChanged), Observables</td>
+                <td>ProductFilterComponent (autocomplete), ProdutoService (HTTP), Interceptors, valueChanges pipes</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+
+    <script src="../../scripts/copy-clipboard.js"></script>
+  </body>
+</html>
