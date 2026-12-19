@@ -20,7 +20,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-
   </head>
 
   <body>
@@ -42,29 +41,44 @@
             🎯 O que vamos construir
           </h2>
           <p>
-            Uma aplicação completa de <strong>gestão de produtos (CRUD)</strong> com autenticação,
-            consumindo uma API REST já publicada. O projeto demonstra os principais conceitos
-            do Angular moderno (standalone components, signals, RxJS, lazy loading) organizados
-            na arquitetura <strong>Core / Shared / Features</strong> — padrão amplamente usado
+            Uma aplicação completa de
+            <strong>gestão de produtos (CRUD)</strong> com autenticação,
+            consumindo uma API REST já publicada. O projeto demonstra os
+            principais conceitos do Angular moderno (standalone components,
+            signals, RxJS, lazy loading) organizados na arquitetura
+            <strong>Core / Shared / Features</strong> — padrão amplamente usado
             no mercado para projetos escaláveis.
           </p>
           <ul>
-            <li><strong>Auth:</strong> Login, Registro, JWT no localStorage, Guards de rota</li>
-            <li><strong>Produtos:</strong> Listagem, Criação, Edição, Exclusão, Filtro com autocomplete</li>
-            <li><strong>Layout:</strong> Header com tema dark/light, logout, navegação responsiva</li>
-            <li><strong>Arquitetura:</strong> Core (singletons), Shared (reutilizáveis), Features (domínios de negócio)</li>
+            <li>
+              <strong>Auth:</strong> Login, Registro, JWT no localStorage,
+              Guards de rota
+            </li>
+            <li>
+              <strong>Produtos:</strong> Listagem, Criação, Edição, Exclusão,
+              Filtro com autocomplete
+            </li>
+            <li>
+              <strong>Layout:</strong> Header com tema dark/light, logout,
+              navegação responsiva
+            </li>
+            <li>
+              <strong>Arquitetura:</strong> Core (singletons), Shared
+              (reutilizáveis), Features (domínios de negócio)
+            </li>
           </ul>
         </div>
 
         <p>
           <strong>Turma 08SPS11:</strong> ENTREGAR ATÉ O DIA
-          <strong>15/01/2027</strong>
+          <strong>17/01/2027</strong>
         </p>
 
         <h2>📡 API REST — Especificação Completa</h2>
 
         <p>
-          A API está publicada em: <code>https://projeto-node-step-t5i1.vercel.app</code>
+          A API está publicada em:
+          <code>https://projeto-node-step-t5i1.vercel.app</code>
         </p>
 
         <h3>Base URL</h3>
@@ -84,7 +98,10 @@
 }</code></pre>
           <button class="btn-copy">Copiar Código</button>
         </div>
-        <p><strong>Response (sucesso 200):</strong> Retorna JWT token (string) ou objeto com token + user</p>
+        <p>
+          <strong>Response (sucesso 200):</strong> Retorna JWT token (string) ou
+          objeto com token + user
+        </p>
         <p><strong>Exemplo curl:</strong></p>
         <div class="code-container">
           <pre><code class="language-bash">curl --location 'https://projeto-node-step-t5i1.vercel.app/login' \
@@ -107,7 +124,10 @@
 }</code></pre>
           <button class="btn-copy">Copiar Código</button>
         </div>
-        <p><strong>Response (sucesso 201):</strong> Retorna usuário criado ou token</p>
+        <p>
+          <strong>Response (sucesso 201):</strong> Retorna usuário criado ou
+          token
+        </p>
         <p><strong>Exemplo curl:</strong></p>
         <div class="code-container">
           <pre><code class="language-bash">curl --location 'https://projeto-node-step-t5i1.vercel.app/registrar' \
@@ -145,7 +165,12 @@ Content-Type: application/json</code></pre>
             <tr>
               <td>Criar</td>
               <td><code>POST /produtos</code></td>
-              <td><code>{ "nome": "", "preco": 0, "categoria": "", "descricao": "" }</code></td>
+              <td>
+                <code
+                  >{ "nome": "", "preco": 0, "categoria": "", "descricao": ""
+                  }</code
+                >
+              </td>
             </tr>
             <tr>
               <td>Buscar por ID</td>
@@ -155,7 +180,12 @@ Content-Type: application/json</code></pre>
             <tr>
               <td>Atualizar</td>
               <td><code>PUT /produtos/:id</code></td>
-              <td><code>{ "nome": "", "preco": 0, "categoria": "", "descricao": "" }</code></td>
+              <td>
+                <code
+                  >{ "nome": "", "preco": 0, "categoria": "", "descricao": ""
+                  }</code
+                >
+              </td>
             </tr>
             <tr>
               <td>Excluir</td>
@@ -164,31 +194,54 @@ Content-Type: application/json</code></pre>
             </tr>
           </tbody>
         </table>
-        <p><strong>Todos exigem header:</strong> <code>Authorization: Bearer &lt;token&gt;</code></p>
+        <p>
+          <strong>Todos exigem header:</strong>
+          <code>Authorization: Bearer &lt;token&gt;</code>
+        </p>
 
         <div class="alert-explicando-codigo">
           <h2 class="alert-explicando-codigo-title">
             ⚠️ Observações Importantes da API
           </h2>
           <ul>
-            <li>Campos em <strong>português</strong>: <code>email</code>, <code>senha</code>, <code>nome</code>, <code>role</code></li>
-            <li>Login usa <code>email</code> + <code>senha</code> (não username/password)</li>
-            <li>Registro exige <code>role</code>: <code>"admin"</code> ou <code>"user"</code></li>
-            <li>Token JWT deve ser salvo no <code>localStorage</code> e enviado no header <code>Authorization</code></li>
-            <li>Endpoints de produtos <strong>são protegidos</strong> — requerem token válido</li>
-            <li>Interceptador HTTP deve anexar token automaticamente nas requisições autenticadas</li>
+            <li>
+              Campos em <strong>português</strong>: <code>email</code>,
+              <code>senha</code>, <code>nome</code>, <code>role</code>
+            </li>
+            <li>
+              Login usa <code>email</code> + <code>senha</code> (não
+              username/password)
+            </li>
+            <li>
+              Registro exige <code>role</code>: <code>"admin"</code> ou
+              <code>"user"</code>
+            </li>
+            <li>
+              Token JWT deve ser salvo no <code>localStorage</code> e enviado no
+              header <code>Authorization</code>
+            </li>
+            <li>
+              Endpoints de produtos <strong>são protegidos</strong> — requerem
+              token válido
+            </li>
+            <li>
+              Interceptador HTTP deve anexar token automaticamente nas
+              requisições autenticadas
+            </li>
           </ul>
         </div>
 
-        <hr style="margin: 40px 0; border-color: #ddd;" />
+        <hr style="margin: 40px 0; border-color: #ddd" />
 
         <h2>Passo a Passo</h2>
 
         <h3>Passo 0 — Preparar o repositório e criar o projeto</h3>
 
         <p>
-          Diferente das aulas anteriores, <strong>não reaproveitamos código das aulas</strong>.
-          Vamos criar um projeto do zero na branch <strong>projeto-final</strong> baseada na <code>main</code> (que deve estar vazia).
+          Diferente das aulas anteriores,
+          <strong>não reaproveitamos código das aulas</strong>. Vamos criar um
+          projeto do zero na branch <strong>projeto-final</strong> baseada na
+          <code>main</code> (que deve estar vazia).
         </p>
 
         <div class="code-container">
@@ -212,11 +265,26 @@ ng add @angular/material
             🤓 Explicando os comandos 📝
           </h2>
           <ul>
-            <li><code>--standalone</code>: Gera projeto com standalone components (padrão Angular 17+)</li>
-            <li><code>--routing</code>: Cria <code>app.routes.ts</code> com configuração de rotas</li>
-            <li><code>--style=css</code>: Usa CSS puro (pode mudar para SCSS depois)</li>
-            <li><code>--skip-git</code>: Não inicializa git (já temos o repositório)</li>
-            <li><code>ng add @angular/material</code>: Instala e configura Angular Material (tema, tipografia, animações)</li>
+            <li>
+              <code>--standalone</code>: Gera projeto com standalone components
+              (padrão Angular 17+)
+            </li>
+            <li>
+              <code>--routing</code>: Cria <code>app.routes.ts</code> com
+              configuração de rotas
+            </li>
+            <li>
+              <code>--style=css</code>: Usa CSS puro (pode mudar para SCSS
+              depois)
+            </li>
+            <li>
+              <code>--skip-git</code>: Não inicializa git (já temos o
+              repositório)
+            </li>
+            <li>
+              <code>ng add @angular/material</code>: Instala e configura Angular
+              Material (tema, tipografia, animações)
+            </li>
           </ul>
         </div>
 
@@ -234,7 +302,8 @@ ng add @angular/material
         </h2>
 
         <p>
-          Organize o código seguindo a arquitetura <strong>Core / Shared / Features</strong>:
+          Organize o código seguindo a arquitetura
+          <strong>Core / Shared / Features</strong>:
         </p>
 
         <div class="code-container">
@@ -278,10 +347,25 @@ ng add @angular/material
             🎯 Por que Core / Shared / Features?
           </h2>
           <ul>
-            <li><strong>Core:</strong> Código que existe uma única vez na app (serviços singleton, guards, interceptors). Carregado no bootstrap.</li>
-            <li><strong>Shared:</strong> Código puramente apresentacional/reutilizável (botões, inputs, cards, pipes). <strong>Não</strong> injeta serviços de Core.</li>
-            <li><strong>Features:</strong> Domínios de negócio isolados (auth, products). Cada feature tem suas rotas, componentes, services locais. Carregadas via <strong>lazy loading</strong>.</li>
-            <li><strong>Regra de ouro:</strong> Features importam Shared e Core. Shared não importa nada. Core não importa Features.</li>
+            <li>
+              <strong>Core:</strong> Código que existe uma única vez na app
+              (serviços singleton, guards, interceptors). Carregado no
+              bootstrap.
+            </li>
+            <li>
+              <strong>Shared:</strong> Código puramente
+              apresentacional/reutilizável (botões, inputs, cards, pipes).
+              <strong>Não</strong> injeta serviços de Core.
+            </li>
+            <li>
+              <strong>Features:</strong> Domínios de negócio isolados (auth,
+              products). Cada feature tem suas rotas, componentes, services
+              locais. Carregadas via <strong>lazy loading</strong>.
+            </li>
+            <li>
+              <strong>Regra de ouro:</strong> Features importam Shared e Core.
+              Shared não importa nada. Core não importa Features.
+            </li>
           </ul>
         </div>
 
@@ -347,37 +431,101 @@ export interface ApiResponse&lt;T&gt; {
           <button class="btn-copy">Copiar Código</button>
         </div>
 
-        <h3>2.2 Services (<code>core/services/</code>) — Aula 5 (DI, HTTP), Aula 9 (RxJS)</h3>
+        <h3>
+          2.2 Services (<code>core/services/</code>) — Aula 5 (DI, HTTP), Aula 9
+          (RxJS)
+        </h3>
         <p>Serviços singleton providos no <code>app.config.ts</code>:</p>
 
         <h4>AuthService</h4>
         <ul>
-          <li><code>login(credentials: LoginRequest): Observable&lt;AuthResponse&gt;</code> → POST <code>/login</code></li>
-          <li><code>register(data: RegisterRequest): Observable&lt;AuthResponse&gt;</code> → POST <code>/registrar</code></li>
-          <li><code>getMe(): Observable&lt;User&gt;</code> → GET <code>/usuarios/me</code> (se endpoint existir)</li>
-          <li><code>logout(): void</code> → limpa localStorage, navega para login</li>
-          <li><code>getToken(): string | null</code> → lê token do localStorage</li>
-          <li><code>isAuthenticated(): boolean</code> → verifica se token existe e não expirou</li>
-          <li><code>currentUser</code> — <strong>Signal&lt;User | null&gt;</strong> com usuário logado</li>
+          <li>
+            <code
+              >login(credentials: LoginRequest):
+              Observable&lt;AuthResponse&gt;</code
+            >
+            → POST <code>/login</code>
+          </li>
+          <li>
+            <code
+              >register(data: RegisterRequest):
+              Observable&lt;AuthResponse&gt;</code
+            >
+            → POST <code>/registrar</code>
+          </li>
+          <li>
+            <code>getMe(): Observable&lt;User&gt;</code> → GET
+            <code>/usuarios/me</code> (se endpoint existir)
+          </li>
+          <li>
+            <code>logout(): void</code> → limpa localStorage, navega para login
+          </li>
+          <li>
+            <code>getToken(): string | null</code> → lê token do localStorage
+          </li>
+          <li>
+            <code>isAuthenticated(): boolean</code> → verifica se token existe e
+            não expirou
+          </li>
+          <li>
+            <code>currentUser</code> —
+            <strong>Signal&lt;User | null&gt;</strong> com usuário logado
+          </li>
         </ul>
 
         <h4>ProdutoService</h4>
         <ul>
-          <li>Base URL: <code>https://projeto-node-step-t5i1.vercel.app/produtos</code></li>
-          <li><code>list(): Observable&lt;Product[]&gt;</code> → GET <code>/produtos</code></li>
-          <li><code>getById(id: string): Observable&lt;Product&gt;</code> → GET <code>/produtos/:id</code></li>
-          <li><code>create(product: Omit&lt;Product, 'id'&gt;): Observable&lt;Product&gt;</code> → POST <code>/produtos</code></li>
-          <li><code>update(id: string, product: Partial&lt;Product&gt;): Observable&lt;Product&gt;</code> → PUT <code>/produtos/:id</code></li>
-          <li><code>delete(id: string): Observable&lt;void&gt;</code> → DELETE <code>/produtos/:id</code></li>
-          <li><strong>Todos os métodos usam HttpClient</strong> — interceptor anexa token automaticamente</li>
+          <li>
+            Base URL:
+            <code>https://projeto-node-step-t5i1.vercel.app/produtos</code>
+          </li>
+          <li>
+            <code>list(): Observable&lt;Product[]&gt;</code> → GET
+            <code>/produtos</code>
+          </li>
+          <li>
+            <code>getById(id: string): Observable&lt;Product&gt;</code> → GET
+            <code>/produtos/:id</code>
+          </li>
+          <li>
+            <code
+              >create(product: Omit&lt;Product, 'id'&gt;):
+              Observable&lt;Product&gt;</code
+            >
+            → POST <code>/produtos</code>
+          </li>
+          <li>
+            <code
+              >update(id: string, product: Partial&lt;Product&gt;):
+              Observable&lt;Product&gt;</code
+            >
+            → PUT <code>/produtos/:id</code>
+          </li>
+          <li>
+            <code>delete(id: string): Observable&lt;void&gt;</code> → DELETE
+            <code>/produtos/:id</code>
+          </li>
+          <li>
+            <strong>Todos os métodos usam HttpClient</strong> — interceptor
+            anexa token automaticamente
+          </li>
         </ul>
 
         <h3>2.3 Guards (<code>core/guards/</code>) — Aula 6</h3>
         <p>Funções <code>CanActivateFn</code> com <code>inject()</code>:</p>
 
         <ul>
-          <li><strong>authGuard:</strong> Verifica <code>AuthService.isAuthenticated()</code>. Se falso → <code>router.navigate(['/auth/login'])</code>. Se verdadeiro → <code>true</code>.</li>
-          <li><strong>adminGuard:</strong> Executa authGuard + verifica <code>AuthService.currentUser()?.role === 'admin'</code>. Se não admin → redireciona para <code>/products</code> (ou 403).</li>
+          <li>
+            <strong>authGuard:</strong> Verifica
+            <code>AuthService.isAuthenticated()</code>. Se falso →
+            <code>router.navigate(['/auth/login'])</code>. Se verdadeiro →
+            <code>true</code>.
+          </li>
+          <li>
+            <strong>adminGuard:</strong> Executa authGuard + verifica
+            <code>AuthService.currentUser()?.role === 'admin'</code>. Se não
+            admin → redireciona para <code>/products</code> (ou 403).
+          </li>
         </ul>
 
         <h3>2.4 Interceptors (<code>core/interceptors/</code>) — Aula 5, 9</h3>
@@ -404,7 +552,9 @@ export const httpTokenInterceptor: HttpInterceptorFn = (req, next) => {
           <button class="btn-copy">Copiar Código</button>
         </div>
 
-        <h3>2.5 Registrar providers no <code>app.config.ts</code> — Aula 1, 5</h3>
+        <h3>
+          2.5 Registrar providers no <code>app.config.ts</code> — Aula 1, 5
+        </h3>
 
         <div class="code-container">
           <pre><code class="language-typescript">// app.config.ts
@@ -442,18 +592,38 @@ export const appConfig: ApplicationConfig = {
         </h2>
 
         <p>
-          Componentes "burros" (dumb components) — apenas <code>@Input()</code> / <code>@Output()</code>, sem injeção de serviços (Aula 1, 7):
+          Componentes "burros" (dumb components) — apenas
+          <code>@Input()</code> / <code>@Output()</code>, sem injeção de
+          serviços (Aula 1, 7):
         </p>
 
         <ul>
-          <li><strong>ButtonComponent:</strong> variants (primary, secondary, danger), loading, disabled, type</li>
-          <li><strong>InputComponent:</strong> label, error, type, placeholder, integração com <code>FormControl</code> (Reactive Forms)</li>
-          <li><strong>CardComponent:</strong> header, content, actions (slots via <code>ng-content</code>)</li>
-          <li><strong>AutocompleteWrapperComponent:</strong> wrapper do <code>MatAutocomplete</code> com <code>FormControl</code>, debounce, <code>displayWith</code> (Aula 9)</li>
+          <li>
+            <strong>ButtonComponent:</strong> variants (primary, secondary,
+            danger), loading, disabled, type
+          </li>
+          <li>
+            <strong>InputComponent:</strong> label, error, type, placeholder,
+            integração com <code>FormControl</code> (Reactive Forms)
+          </li>
+          <li>
+            <strong>CardComponent:</strong> header, content, actions (slots via
+            <code>ng-content</code>)
+          </li>
+          <li>
+            <strong>AutocompleteWrapperComponent:</strong> wrapper do
+            <code>MatAutocomplete</code> com <code>FormControl</code>, debounce,
+            <code>displayWith</code> (Aula 9)
+          </li>
         </ul>
 
         <p>
-          <strong>Shared Material (<code>shared/material/material.module.ts</code>):</strong> Arquivo barrel exportando módulos do Angular Material usados no projeto:
+          <strong
+            >Shared Material
+            (<code>shared/material/material.module.ts</code>):</strong
+          >
+          Arquivo barrel exportando módulos do Angular Material usados no
+          projeto:
         </p>
 
         <div class="code-container">
@@ -490,7 +660,11 @@ export { CommonModule } from '@angular/common';</code></pre>
           🔐 PASSO 4 — FEATURE AUTH: Login & Registro
         </h2>
 
-        <p><strong>Rotas (<code>features/auth/auth.routes.ts</code>) — Aula 4:</strong></p>
+        <p>
+          <strong
+            >Rotas (<code>features/auth/auth.routes.ts</code>) — Aula 4:</strong
+          >
+        </p>
 
         <div class="code-container">
           <pre><code class="language-typescript">// features/auth/auth.routes.ts
@@ -512,20 +686,47 @@ export const AUTH_ROUTES: Routes = [
           <button class="btn-copy">Copiar Código</button>
         </div>
 
-        <p><strong>LoginComponent (<code>features/auth/login/</code>) — Aula 1, 5, 8:</strong></p>
+        <p>
+          <strong
+            >LoginComponent (<code>features/auth/login/</code>) — Aula 1, 5,
+            8:</strong
+          >
+        </p>
         <ul>
-          <li>Formulário reativo: <code>email</code> (required, email), <code>senha</code> (required, minLength 6)</li>
+          <li>
+            Formulário reativo: <code>email</code> (required, email),
+            <code>senha</code> (required, minLength 6)
+          </li>
           <li>Injeta <code>AuthService</code>, <code>Router</code></li>
-          <li>Submete → <code>authService.login({ email, senha })</code> → salva token + user → navega para <code>/products</code></li>
-          <li>Tratamento de erros: exibe mensagem via signal (ex: "Email ou senha inválidos")</li>
+          <li>
+            Submete → <code>authService.login({ email, senha })</code> → salva
+            token + user → navega para <code>/products</code>
+          </li>
+          <li>
+            Tratamento de erros: exibe mensagem via signal (ex: "Email ou senha
+            inválidos")
+          </li>
           <li>Link para <code>/auth/register</code></li>
         </ul>
 
-        <p><strong>RegisterComponent (<code>features/auth/register/</code>) — Aula 1, 5, 8:</strong></p>
+        <p>
+          <strong
+            >RegisterComponent (<code>features/auth/register/</code>) — Aula 1,
+            5, 8:</strong
+          >
+        </p>
         <ul>
-          <li>Formulário reativo: <code>nome</code>, <code>email</code>, <code>senha</code>, <code>confirmarSenha</code>, <code>role</code> (select: admin/user)</li>
+          <li>
+            Formulário reativo: <code>nome</code>, <code>email</code>,
+            <code>senha</code>, <code>confirmarSenha</code>,
+            <code>role</code> (select: admin/user)
+          </li>
           <li>Validação customizada: senha = confirmarSenha</li>
-          <li>Submete → <code>authService.register({ nome, email, senha, role })</code> → navega para <code>/auth/login</code></li>
+          <li>
+            Submete →
+            <code>authService.register({ nome, email, senha, role })</code> →
+            navega para <code>/auth/login</code>
+          </li>
           <li>Link para <code>/auth/login</code></li>
         </ul>
 
@@ -542,7 +743,12 @@ export const AUTH_ROUTES: Routes = [
           📦 PASSO 5 — FEATURE PRODUCTS: CRUD & Filtro
         </h2>
 
-        <p><strong>Rotas (<code>features/products/products.routes.ts</code>) — Aula 4, 6:</strong></p>
+        <p>
+          <strong
+            >Rotas (<code>features/products/products.routes.ts</code>) — Aula 4,
+            6:</strong
+          >
+        </p>
 
         <div class="code-container">
           <pre><code class="language-typescript">// features/products/products.routes.ts
@@ -569,32 +775,96 @@ export const PRODUCTS_ROUTES: Routes = [
           <button class="btn-copy">Copiar Código</button>
         </div>
 
-        <p><strong>ProductListComponent (<code>features/products/list/</code>) — Aula 1, 3, 4, 7:</strong></p>
+        <p>
+          <strong
+            >ProductListComponent (<code>features/products/list/</code>) — Aula
+            1, 3, 4, 7:</strong
+          >
+        </p>
         <ul>
-          <li>Injeta <code>ProdutoService</code>, <code>Router</code>, <code>MatSnackBar</code></li>
-          <li>Carrega lista: <code>produtoService.list()</code> → sinal <code>products = signal&lt;Product[]&gt;([])</code> ou <code>rxResource</code></li>
-          <li><strong>MatTable</strong> com colunas: nome, preço (pipe <code>currency:'BRL'</code>), categoria, ações</li>
-          <li>Pipes: <code>currency:'BRL'</code> para preço, <code>uppercase</code> para categoria se desejar (Aula 3)</li>
-          <li>Ações por linha: <strong>Editar</strong> (routerLink <code>['/products/edit', product.id]</code>), <strong>Excluir</strong> (confirma + <code>delete(id)</code> → snackBar + refresh)</li>
+          <li>
+            Injeta <code>ProdutoService</code>, <code>Router</code>,
+            <code>MatSnackBar</code>
+          </li>
+          <li>
+            Carrega lista: <code>produtoService.list()</code> → sinal
+            <code>products = signal&lt;Product[]&gt;([])</code> ou
+            <code>rxResource</code>
+          </li>
+          <li>
+            <strong>MatTable</strong> com colunas: nome, preço (pipe
+            <code>currency:'BRL'</code>), categoria, ações
+          </li>
+          <li>
+            Pipes: <code>currency:'BRL'</code> para preço,
+            <code>uppercase</code> para categoria se desejar (Aula 3)
+          </li>
+          <li>
+            Ações por linha: <strong>Editar</strong> (routerLink
+            <code>['/products/edit', product.id]</code>),
+            <strong>Excluir</strong> (confirma + <code>delete(id)</code> →
+            snackBar + refresh)
+          </li>
           <li>Inclui <code>ProductFilterComponent</code> no topo da tabela</li>
-          <li>Botão "Novo Produto" (apenas se admin) → <code>/products/new</code></li>
+          <li>
+            Botão "Novo Produto" (apenas se admin) → <code>/products/new</code>
+          </li>
         </ul>
 
-        <p><strong>ProductFormComponent (<code>features/products/form/</code>) — Aula 1, 4, 5, 8:</strong></p>
+        <p>
+          <strong
+            >ProductFormComponent (<code>features/products/form/</code>) — Aula
+            1, 4, 5, 8:</strong
+          >
+        </p>
         <ul>
-          <li>Formulário reativo: <code>nome</code> (required), <code>preco</code> (required, min 0), <code>categoria</code> (required), <code>descricao</code></li>
-          <li>Detecta modo: <code>route.paramMap</code> → se tem <code>id</code> = edição, senão = criação (Aula 4)</li>
-          <li>Se edição: <code>produtoService.getById(id)</code> → <code>form.patchValue()</code></li>
-          <li>Submete: <code>create()</code> ou <code>update(id)</code> → <code>router.navigate(['/products'])</code> + snackBar sucesso</li>
+          <li>
+            Formulário reativo: <code>nome</code> (required),
+            <code>preco</code> (required, min 0),
+            <code>categoria</code> (required), <code>descricao</code>
+          </li>
+          <li>
+            Detecta modo: <code>route.paramMap</code> → se tem <code>id</code> =
+            edição, senão = criação (Aula 4)
+          </li>
+          <li>
+            Se edição: <code>produtoService.getById(id)</code> →
+            <code>form.patchValue()</code>
+          </li>
+          <li>
+            Submete: <code>create()</code> ou <code>update(id)</code> →
+            <code>router.navigate(['/products'])</code> + snackBar sucesso
+          </li>
           <li>Botão "Cancelar" → volta para lista</li>
         </ul>
 
-        <p><strong>ProductFilterComponent (<code>features/products/filter/</code>) — Aula 9 (RxJS):</strong></p>
+        <p>
+          <strong
+            >ProductFilterComponent (<code>features/products/filter/</code>) —
+            Aula 9 (RxJS):</strong
+          >
+        </p>
         <ul>
-          <li>Usa <code>MatAutocomplete</code> com sugestões de nomes de produtos</li>
-          <li><code>FormControl</code> → <code>valueChanges.pipe(debounceTime(300), distinctUntilChanged(), switchMap(term => produtoService.search(term)))</code></li>
-          <li>Ou filtro local: debounce no input → emite <code>@Output() filterChange = new EventEmitter&lt;string&gt;()</code></li>
-          <li>Botão "Filtrar" aplica termo na lista (parent usa signal/BehaviorSubject para filtrar)</li>
+          <li>
+            Usa <code>MatAutocomplete</code> com sugestões de nomes de produtos
+          </li>
+          <li>
+            <code>FormControl</code> →
+            <code
+              >valueChanges.pipe(debounceTime(300), distinctUntilChanged(),
+              switchMap(term => produtoService.search(term)))</code
+            >
+          </li>
+          <li>
+            Ou filtro local: debounce no input → emite
+            <code
+              >@Output() filterChange = new EventEmitter&lt;string&gt;()</code
+            >
+          </li>
+          <li>
+            Botão "Filtrar" aplica termo na lista (parent usa
+            signal/BehaviorSubject para filtrar)
+          </li>
           <li>Botão "Limpar" → reseta filtro</li>
         </ul>
 
@@ -611,19 +881,56 @@ export const PRODUCTS_ROUTES: Routes = [
           🎨 PASSO 6 — FEATURE LAYOUT: Header & PageLayout
         </h2>
 
-        <p><strong>HeaderComponent (<code>features/layout/header/</code>) — Aula 4, 5, 7:</strong></p>
+        <p>
+          <strong
+            >HeaderComponent (<code>features/layout/header/</code>) — Aula 4, 5,
+            7:</strong
+          >
+        </p>
         <ul>
-          <li><code>MatToolbar</code> com: logo, navegação (<code>routerLink="/products"</code>), spacer, tema, usuário, logout</li>
-          <li><strong>Theme toggle:</strong> Signal <code>isDarkMode = signal(false)</code> → <code>effect(() => document.body.classList.toggle('dark-theme', isDarkMode()))</code> + salva no <code>localStorage</code></li>
-          <li><strong>Usuário logado:</strong> <code>AuthService.currentUser()</code> (signal) → exibe <code>user()?.nome</code> + <code>user()?.role</code></li>
-          <li><strong>Logout:</strong> <code>authService.logout()</code> → <code>router.navigate(['/auth/login'])</code></li>
+          <li>
+            <code>MatToolbar</code> com: logo, navegação
+            (<code>routerLink="/products"</code>), spacer, tema, usuário, logout
+          </li>
+          <li>
+            <strong>Theme toggle:</strong> Signal
+            <code>isDarkMode = signal(false)</code> →
+            <code
+              >effect(() => document.body.classList.toggle('dark-theme',
+              isDarkMode()))</code
+            >
+            + salva no <code>localStorage</code>
+          </li>
+          <li>
+            <strong>Usuário logado:</strong>
+            <code>AuthService.currentUser()</code> (signal) → exibe
+            <code>user()?.nome</code> + <code>user()?.role</code>
+          </li>
+          <li>
+            <strong>Logout:</strong> <code>authService.logout()</code> →
+            <code>router.navigate(['/auth/login'])</code>
+          </li>
           <li>Responsivo: menu hambúrguer no mobile (<code>MatMenu</code>)</li>
         </ul>
 
-        <p><strong>PageLayoutComponent (<code>features/layout/page-layout/</code>):</strong></p>
+        <p>
+          <strong
+            >PageLayoutComponent
+            (<code>features/layout/page-layout/</code>):</strong
+          >
+        </p>
         <ul>
-          <li>Template: <code>&lt;app-header&gt;&lt;/app-header&gt;</code> + <code>&lt;main class="container"&gt;&lt;router-outlet&gt;&lt;/router-outlet&gt;&lt;/main&gt;</code></li>
-          <li>Usado no <code>AppComponent</code> ou como wrapper nas rotas principais</li>
+          <li>
+            Template: <code>&lt;app-header&gt;&lt;/app-header&gt;</code> +
+            <code
+              >&lt;main
+              class="container"&gt;&lt;router-outlet&gt;&lt;/router-outlet&gt;&lt;/main&gt;</code
+            >
+          </li>
+          <li>
+            Usado no <code>AppComponent</code> ou como wrapper nas rotas
+            principais
+          </li>
         </ul>
 
         <!-- ============================================================ -->
@@ -644,21 +951,36 @@ export const PRODUCTS_ROUTES: Routes = [
             📖 O que é Lazy Loading e por que usar?
           </h2>
           <p>
-            <strong>Lazy Loading</strong> = carregar código <strong>sob demanda</strong>. Em vez de incluir todos os componentes no bundle inicial,
-            o Angular cria <strong>chunks separados</strong> (arquivos JS menores) para cada feature. O chunk só é baixado quando o usuário
-            navega para aquela rota.
+            <strong>Lazy Loading</strong> = carregar código
+            <strong>sob demanda</strong>. Em vez de incluir todos os componentes
+            no bundle inicial, o Angular cria
+            <strong>chunks separados</strong> (arquivos JS menores) para cada
+            feature. O chunk só é baixado quando o usuário navega para aquela
+            rota.
           </p>
           <ul>
-            <li><strong>Bundle inicial menor</strong> → carregamento mais rápido da primeira tela</li>
-            <li><strong>Código não usado não é baixado</strong> → ex: usuário comum não baixa código de admin</li>
-            <li><strong>Escalabilidade</strong> → cada feature cresce independentemente</li>
+            <li>
+              <strong>Bundle inicial menor</strong> → carregamento mais rápido
+              da primeira tela
+            </li>
+            <li>
+              <strong>Código não usado não é baixado</strong> → ex: usuário
+              comum não baixa código de admin
+            </li>
+            <li>
+              <strong>Escalabilidade</strong> → cada feature cresce
+              independentemente
+            </li>
           </ul>
         </div>
 
         <h3>7.1 Como funciona no Angular Standalone (v17+)</h3>
         <p>
-          Usamos <code>loadComponent</code> (para componente único) ou <code>loadChildren</code> (para módulo/rotas filhas)
-          com <strong>dynamic import</strong> (<code>import('./caminho').then(m => m.Export)</code>).
+          Usamos <code>loadComponent</code> (para componente único) ou
+          <code>loadChildren</code> (para módulo/rotas filhas) com
+          <strong>dynamic import</strong> (<code
+            >import('./caminho').then(m => m.Export)</code
+          >).
         </p>
 
         <div class="code-container">
@@ -712,7 +1034,9 @@ export const routes: Routes = [
           <button class="btn-copy">Copiar Código</button>
         </div>
 
-        <h3>7.3 <code>features/auth/auth.routes.ts</code> — Rotas da Feature Auth</h3>
+        <h3>
+          7.3 <code>features/auth/auth.routes.ts</code> — Rotas da Feature Auth
+        </h3>
 
         <div class="code-container">
           <pre><code class="language-typescript">// features/auth/auth.routes.ts
@@ -749,7 +1073,10 @@ export const AUTH_ROUTES: Routes = [
           <button class="btn-copy">Copiar Código</button>
         </div>
 
-        <h3>7.4 <code>features/products/products.routes.ts</code> — Rotas da Feature Products</h3>
+        <h3>
+          7.4 <code>features/products/products.routes.ts</code> — Rotas da
+          Feature Products
+        </h3>
 
         <div class="code-container">
           <pre><code class="language-typescript">// features/products/products.routes.ts
@@ -786,25 +1113,53 @@ export const PRODUCTS_ROUTES: Routes = [
 
         <h3>7.5 Como o Guard funciona com Lazy Loading</h3>
         <p>
-          Quando você coloca <code>canActivate: [authGuard]</code> em uma rota com <code>loadChildren</code>:
+          Quando você coloca <code>canActivate: [authGuard]</code> em uma rota
+          com <code>loadChildren</code>:
         </p>
         <ol>
           <li>Usuário navega para <code>/products</code></li>
-          <li>Angular executa <code>authGuard</code> <strong>antes</strong> de fazer o dynamic import</li>
-          <li>Se <code>authGuard</code> retorna <code>false</code> (redireciona para login) → <strong>o chunk NÃO é baixado</strong></li>
-          <li>Se <code>true</code> → Angular faz <code>import('./features/products/products.routes')</code> e carrega as rotas filhas</li>
+          <li>
+            Angular executa <code>authGuard</code> <strong>antes</strong> de
+            fazer o dynamic import
+          </li>
+          <li>
+            Se <code>authGuard</code> retorna <code>false</code> (redireciona
+            para login) → <strong>o chunk NÃO é baixado</strong>
+          </li>
+          <li>
+            Se <code>true</code> → Angular faz
+            <code>import('./features/products/products.routes')</code> e carrega
+            as rotas filhas
+          </li>
         </ol>
         <p>
-          Isso é poderoso: <strong>usuário não autenticado nunca baixa o código da área administrativa</strong>.
+          Isso é poderoso:
+          <strong
+            >usuário não autenticado nunca baixa o código da área
+            administrativa</strong
+          >.
         </p>
 
         <h3>7.6 Verificando se Lazy Loading funciona</h3>
         <ol>
           <li>Rode <code>ng serve</code></li>
-          <li>Abra DevTools → aba <strong>Network</strong> → filtre <strong>JS</strong></li>
-          <li>Acesse <code>/auth/login</code> → verá chunk <code>features-auth-auth-routes-...</code> baixado</li>
-          <li>Faça login → acesse <code>/products</code> → verá chunk <code>features-products-products-routes-...</code> baixado</li>
-          <li>Se NÃO vir chunks separados → verifique se usou <code>loadChildren</code>/<code>loadComponent</code> com <code>import().then()</code></li>
+          <li>
+            Abra DevTools → aba <strong>Network</strong> → filtre
+            <strong>JS</strong>
+          </li>
+          <li>
+            Acesse <code>/auth/login</code> → verá chunk
+            <code>features-auth-auth-routes-...</code> baixado
+          </li>
+          <li>
+            Faça login → acesse <code>/products</code> → verá chunk
+            <code>features-products-products-routes-...</code> baixado
+          </li>
+          <li>
+            Se NÃO vir chunks separados → verifique se usou
+            <code>loadChildren</code>/<code>loadComponent</code> com
+            <code>import().then()</code>
+          </li>
         </ol>
 
         <h3>7.7 Erros Comuns</h3>
@@ -825,17 +1180,26 @@ export const PRODUCTS_ROUTES: Routes = [
             <tr>
               <td>Componente não encontrado</td>
               <td>Export name errado no .then()</td>
-              <td>Use <code>.then(m => m.NomeExportadoCorreto)</code> — confira export do component</td>
+              <td>
+                Use <code>.then(m => m.NomeExportadoCorreto)</code> — confira
+                export do component
+              </td>
             </tr>
             <tr>
               <td>Guard não executa</td>
               <td>Guard no lugar errado</td>
-              <td>Coloque <code>canActivate</code> no objeto da rota pai (com loadChildren)</td>
+              <td>
+                Coloque <code>canActivate</code> no objeto da rota pai (com
+                loadChildren)
+              </td>
             </tr>
             <tr>
               <td>Tudo carrega no bundle inicial</td>
               <td>Import estático em vez de dynamic</td>
-              <td>NÃO use <code>import ... from './path'</code> — USE <code>import('./path').then()</code></td>
+              <td>
+                NÃO use <code>import ... from './path'</code> — USE
+                <code>import('./path').then()</code>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -863,14 +1227,24 @@ git push --set-upstream origin projeto-final</code></pre>
 
         <h3>2. Importar na Vercel</h3>
         <ol>
-          <li>Acesse <code>https://vercel.com</code> → <strong>Add New → Project</strong></li>
+          <li>
+            Acesse <code>https://vercel.com</code> →
+            <strong>Add New → Project</strong>
+          </li>
           <li>Selecione repositório <strong>projeto-angular-step</strong></li>
-          <li>Framework Preset: <strong>Angular</strong> (detectado automaticamente)</li>
+          <li>
+            Framework Preset: <strong>Angular</strong> (detectado
+            automaticamente)
+          </li>
           <li>Build Command: <code>ng build</code></li>
-          <li>Output Directory: <code>dist/projeto-angular-step/browser</code></li>
+          <li>
+            Output Directory: <code>dist/projeto-angular-step/browser</code>
+          </li>
         </ol>
 
-        <h3>3. Configurar <code>vercel.json</code> (SPA Fallback) — OBRIGATÓRIO</h3>
+        <h3>
+          3. Configurar <code>vercel.json</code> (SPA Fallback) — OBRIGATÓRIO
+        </h3>
         <p>Crie na raiz do projeto (fora de src/):</p>
         <div class="code-container">
           <pre><code class="language-json">{
@@ -885,7 +1259,10 @@ git push --set-upstream origin projeto-final</code></pre>
         </div>
 
         <h3>4. Variáveis de Ambiente (Opcional)</h3>
-        <p>Se quiser externalizar a URL da API, configure em <code>src/environments/environment.ts</code>:</p>
+        <p>
+          Se quiser externalizar a URL da API, configure em
+          <code>src/environments/environment.ts</code>:
+        </p>
         <div class="code-container">
           <pre><code class="language-typescript">export const environment = {
   production: false,
@@ -898,11 +1275,27 @@ git push --set-upstream origin projeto-final</code></pre>
         <h3>5. Deploy e teste</h3>
         <ol>
           <li>Clique em <strong>Deploy</strong></li>
-          <li>Teste fluxo completo: registro → login → listar produtos → criar → editar → excluir</li>
-          <li>Verifique guards: acesse <code>/products</code> sem login → redireciona para <code>/auth/login</code></li>
-          <li>Verifique adminGuard: usuário não-admin não acessa <code>/products/new</code> nem <code>/products/edit/:id</code></li>
-          <li>Verifique interceptador: Network tab → requisições para <code>/produtos</code> têm header <code>Authorization: Bearer &lt;token&gt;</code></li>
-          <li>Verifique lazy loading: Network tab → chunks separados para auth e products</li>
+          <li>
+            Teste fluxo completo: registro → login → listar produtos → criar →
+            editar → excluir
+          </li>
+          <li>
+            Verifique guards: acesse <code>/products</code> sem login →
+            redireciona para <code>/auth/login</code>
+          </li>
+          <li>
+            Verifique adminGuard: usuário não-admin não acessa
+            <code>/products/new</code> nem <code>/products/edit/:id</code>
+          </li>
+          <li>
+            Verifique interceptador: Network tab → requisições para
+            <code>/produtos</code> têm header
+            <code>Authorization: Bearer &lt;token&gt;</code>
+          </li>
+          <li>
+            Verifique lazy loading: Network tab → chunks separados para auth e
+            products
+          </li>
         </ol>
 
         <!-- ============================================================ -->
@@ -939,26 +1332,84 @@ git push</code></pre>
         </h2>
 
         <ol>
-          <li>✅ Branch <code>projeto-final</code> criada a partir de <code>main</code> (vazia)</li>
-          <li>✅ Projeto criado com <code>ng new --standalone --routing</code></li>
-          <li>✅ Angular Material instalado (<code>ng add @angular/material</code>)</li>
-          <li>✅ Estrutura <code>core/</code> (models, services, guards, interceptors)</li>
-          <li>✅ Models corretos: LoginRequest (email/senha), RegisterRequest (nome/email/senha/role), Product</li>
-          <li>✅ AuthService: login(), register(), logout(), getToken(), isAuthenticated(), currentUser signal</li>
-          <li>✅ ProdutoService: list(), getById(), create(), update(), delete() — todos com HttpClient</li>
-          <li>✅ Interceptor httpTokenInterceptor anexa Bearer token automaticamente</li>
-          <li>✅ Guards: authGuard (token válido), adminGuard (role === 'admin')</li>
-          <li>✅ Estrutura <code>shared/</code> (Button, Input, Card, AutocompleteWrapper, Material exports)</li>
-          <li>✅ Feature <code>auth/</code> (login, register, rotas lazy, validações Reactive Forms)</li>
-          <li>✅ Feature <code>products/</code> (list com MatTable+pipes, form criar/editar, filter com MatAutocomplete+RxJS)</li>
-          <li>✅ Feature <code>layout/</code> (header: theme toggle signal + logout + user info, page-layout)</li>
-          <li>✅ <code>app.routes.ts</code> com lazy loading (loadChildren) + authGuard em products</li>
-          <li>✅ <code>auth.routes.ts</code> e <code>products.routes.ts</code> com loadComponent</li>
-          <li>✅ Guards executam ANTES do lazy loading (chunk não baixa se guard bloqueia)</li>
-          <li>✅ <code>app.config.ts</code> com providers (HTTP + interceptors, Router, Animations)</li>
-          <li>✅ <code>vercel.json</code> com SPA fallback (rewrites para index.html)</li>
-          <li>✅ Build local funciona: <code>ng build</code> sem erros — gera chunks separados</li>
-          <li>✅ Dev server funciona: <code>ng serve</code> — CRUD completo roda contra API real</li>
+          <li>
+            ✅ Branch <code>projeto-final</code> criada a partir de
+            <code>main</code> (vazia)
+          </li>
+          <li>
+            ✅ Projeto criado com <code>ng new --standalone --routing</code>
+          </li>
+          <li>
+            ✅ Angular Material instalado (<code>ng add @angular/material</code
+            >)
+          </li>
+          <li>
+            ✅ Estrutura <code>core/</code> (models, services, guards,
+            interceptors)
+          </li>
+          <li>
+            ✅ Models corretos: LoginRequest (email/senha), RegisterRequest
+            (nome/email/senha/role), Product
+          </li>
+          <li>
+            ✅ AuthService: login(), register(), logout(), getToken(),
+            isAuthenticated(), currentUser signal
+          </li>
+          <li>
+            ✅ ProdutoService: list(), getById(), create(), update(), delete() —
+            todos com HttpClient
+          </li>
+          <li>
+            ✅ Interceptor httpTokenInterceptor anexa Bearer token
+            automaticamente
+          </li>
+          <li>
+            ✅ Guards: authGuard (token válido), adminGuard (role === 'admin')
+          </li>
+          <li>
+            ✅ Estrutura <code>shared/</code> (Button, Input, Card,
+            AutocompleteWrapper, Material exports)
+          </li>
+          <li>
+            ✅ Feature <code>auth/</code> (login, register, rotas lazy,
+            validações Reactive Forms)
+          </li>
+          <li>
+            ✅ Feature <code>products/</code> (list com MatTable+pipes, form
+            criar/editar, filter com MatAutocomplete+RxJS)
+          </li>
+          <li>
+            ✅ Feature <code>layout/</code> (header: theme toggle signal +
+            logout + user info, page-layout)
+          </li>
+          <li>
+            ✅ <code>app.routes.ts</code> com lazy loading (loadChildren) +
+            authGuard em products
+          </li>
+          <li>
+            ✅ <code>auth.routes.ts</code> e <code>products.routes.ts</code> com
+            loadComponent
+          </li>
+          <li>
+            ✅ Guards executam ANTES do lazy loading (chunk não baixa se guard
+            bloqueia)
+          </li>
+          <li>
+            ✅ <code>app.config.ts</code> com providers (HTTP + interceptors,
+            Router, Animations)
+          </li>
+          <li>
+            ✅ <code>vercel.json</code> com SPA fallback (rewrites para
+            index.html)
+          </li>
+          <li>
+            ✅ Build local funciona: <code>ng build</code> sem erros — gera
+            chunks separados
+          </li>
+          <li>
+            ✅ Dev server funciona: <code>ng serve</code> — CRUD completo roda
+            contra API real
+          </li>
           <li>✅ Publicado na Vercel e testado em produção</li>
           <li>✅ Merge da <code>projeto-final</code> na <code>main</code></li>
         </ol>
@@ -984,10 +1435,21 @@ git push</code></pre>
                 5 minutos). Mostre:
                 <ul>
                   <li>Estrutura Core / Shared / Features no VS Code</li>
-                  <li>Lazy loading funcionando (Network tab — chunks carregados sob demanda)</li>
-                  <li>Guards protegendo rotas (authGuard + adminGuard) — chunk não baixa se bloqueado</li>
-                  <li>Interceptador anexando token (Network tab → Authorization header)</li>
-                  <li>Filtro com RxJS (debounceTime + switchMap no autocomplete)</li>
+                  <li>
+                    Lazy loading funcionando (Network tab — chunks carregados
+                    sob demanda)
+                  </li>
+                  <li>
+                    Guards protegendo rotas (authGuard + adminGuard) — chunk não
+                    baixa se bloqueado
+                  </li>
+                  <li>
+                    Interceptador anexando token (Network tab → Authorization
+                    header)
+                  </li>
+                  <li>
+                    Filtro com RxJS (debounceTime + switchMap no autocomplete)
+                  </li>
                   <li>Theme toggle persistindo no localStorage</li>
                   <li>Aplicação funcionando na Vercel (URL pública)</li>
                 </ul>
@@ -1037,48 +1499,91 @@ git push</code></pre>
             <tbody>
               <tr>
                 <td><strong>1</strong></td>
-                <td>Componentes, Standalone, Templates, Configuração, Bootstrap</td>
-                <td>Estrutura base, todos os components, <code>app.config.ts</code>, <code>main.ts</code></td>
+                <td>
+                  Componentes, Standalone, Templates, Configuração, Bootstrap
+                </td>
+                <td>
+                  Estrutura base, todos os components,
+                  <code>app.config.ts</code>, <code>main.ts</code>
+                </td>
               </tr>
               <tr>
                 <td><strong>2</strong></td>
                 <td>Diretivas (@if, @for, @switch, ngClass, ngStyle)</td>
-                <td>Templates (listagem, condicionais), <code>shared/directives/</code></td>
+                <td>
+                  Templates (listagem, condicionais),
+                  <code>shared/directives/</code>
+                </td>
               </tr>
               <tr>
                 <td><strong>3</strong></td>
-                <td>Data Binding, Pipes (currency:BRL, date, uppercase, custom)</td>
-                <td>Templates, <code>shared/pipes/</code>, tabela de produtos (preço em BRL)</td>
+                <td>
+                  Data Binding, Pipes (currency:BRL, date, uppercase, custom)
+                </td>
+                <td>
+                  Templates, <code>shared/pipes/</code>, tabela de produtos
+                  (preço em BRL)
+                </td>
               </tr>
               <tr>
                 <td><strong>4</strong></td>
-                <td>Roteamento, RouterOutlet, routerLink, Lazy Loading, Guards, ParamMap</td>
-                <td><code>app.routes.ts</code>, <code>auth.routes.ts</code>, <code>products.routes.ts</code>, navegação, edição por ID, <strong>lazy loading com loadChildren/loadComponent</strong></td>
+                <td>
+                  Roteamento, RouterOutlet, routerLink, Lazy Loading, Guards,
+                  ParamMap
+                </td>
+                <td>
+                  <code>app.routes.ts</code>, <code>auth.routes.ts</code>,
+                  <code>products.routes.ts</code>, navegação, edição por ID,
+                  <strong>lazy loading com loadChildren/loadComponent</strong>
+                </td>
               </tr>
               <tr>
                 <td><strong>5</strong></td>
-                <td>Services, DI, HttpClient, Signals, providedIn, Interceptors</td>
-                <td><code>core/services/</code> (AuthService, ProdutoService), <code>app.config.ts</code> providers, interceptors</td>
+                <td>
+                  Services, DI, HttpClient, Signals, providedIn, Interceptors
+                </td>
+                <td>
+                  <code>core/services/</code> (AuthService, ProdutoService),
+                  <code>app.config.ts</code> providers, interceptors
+                </td>
               </tr>
               <tr>
                 <td><strong>6</strong></td>
                 <td>Route Guards (CanActivateFn, inject), JWT, localStorage</td>
-                <td><code>core/guards/</code> (authGuard, adminGuard), proteção de rotas products, guards rodam antes do lazy loading</td>
+                <td>
+                  <code>core/guards/</code> (authGuard, adminGuard), proteção de
+                  rotas products, guards rodam antes do lazy loading
+                </td>
               </tr>
               <tr>
                 <td><strong>7</strong></td>
                 <td>Ciclo de vida, @Input, @Output, Communication, Signals</td>
-                <td><code>shared/components/</code> (Button, Input, Card), Header → currentUser signal</td>
+                <td>
+                  <code>shared/components/</code> (Button, Input, Card), Header
+                  → currentUser signal
+                </td>
               </tr>
               <tr>
                 <td><strong>8</strong></td>
-                <td>Reactive Forms, FormBuilder, Validators, FormGroup, Validação customizada</td>
-                <td>LoginComponent, RegisterComponent (senha=confirmar), ProductFormComponent</td>
+                <td>
+                  Reactive Forms, FormBuilder, Validators, FormGroup, Validação
+                  customizada
+                </td>
+                <td>
+                  LoginComponent, RegisterComponent (senha=confirmar),
+                  ProductFormComponent
+                </td>
               </tr>
               <tr>
                 <td><strong>9</strong></td>
-                <td>RxJS (debounceTime, switchMap, map, filter, tap, distinctUntilChanged), Observables</td>
-                <td>ProductFilterComponent (autocomplete), ProdutoService (HTTP), Interceptors, valueChanges pipes</td>
+                <td>
+                  RxJS (debounceTime, switchMap, map, filter, tap,
+                  distinctUntilChanged), Observables
+                </td>
+                <td>
+                  ProductFilterComponent (autocomplete), ProdutoService (HTTP),
+                  Interceptors, valueChanges pipes
+                </td>
               </tr>
             </tbody>
           </table>
